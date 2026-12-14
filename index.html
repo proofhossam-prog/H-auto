@@ -40,6 +40,12 @@ footer{border-top:1px solid #222;color:#777;text-align:center;padding:25px}
 <label>الخدمة</label><select id="service"><option value="">اختر الخدمة</option><option>تشخيص أعطال BMW</option><option>صيانة دورية</option><option>إصلاح أعطال</option><option>زيوت وفلاتر</option><option>فرامل</option><option>كهرباء وبرمجة</option><option>خدمة متنقلة</option></select>
 <label>الموعد</label><input id="date" type="date">
 <label>الاسم</label><input id="name" placeholder="اسم العميل">
+  <label>VIN</label><input id="vin" placeholder="رقم الشاسيه VIN">
+
+<label>KM</label><input id="km" type="number" placeholder="عداد الكيلومترات">
+
+<label>وصف المشكلة</label>
+<textarea id="problem" placeholder="اكتب وصف المشكلة أو العطل بالتفصيل"></textarea>
 <button onclick="book()">CONFIRM VIA WHATSAPP</button>
 </div>
 <div class="card"><h3>H Auto BMW Service</h3><p class="muted">كل الخدمات بالحجز. لو محتاج خدمة متنقلة، اختارها من القائمة وإحنا ننسق معاك.</p>
@@ -60,6 +66,9 @@ function book(){
   const v=document.getElementById("service").value;
   const d=document.getElementById("date").value;
   const n=document.getElementById("name").value.trim();
+  const vin=document.getElementById("vin").value.trim();
+const km=document.getElementById("km").value.trim();
+const problem=document.getElementById("problem").value.trim();
   if(!s||!m||!v||!d||!n){alert("من فضلك أكمل بيانات الحجز");return}
   const message=[
     "🔧 H AUTO — حجز موعد جديد",
@@ -69,6 +78,12 @@ function book(){
     "📋 الموديل / السنة: "+m,
     "🛠️ الخدمة المطلوبة: "+v,
     "📅 الموعد المطلوب: "+d,
+    "🔢 VIN: "+vin,
+"📍 KM: "+km,
+"📝 وصف المشكلة: "+problem,
+
+
+
     "━━━━━━━━━━━━━━",
     "BMW Specialist — H Auto"
   ].join("\n");
